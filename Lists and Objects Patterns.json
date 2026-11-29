@@ -1,0 +1,1914 @@
+{
+  "blocks": [
+    {
+      "id": "1B8F0D80-BEE4-4D9F-BB11-9A48238250BD",
+      "type": "StartBlock",
+      "disabled": false,
+      "name": "Start",
+      "displayName": "Start",
+      "comment": "",
+      "childId": "06EFF257-E65D-4277-AF78-97B7A31E1D6F",
+      "inputs": [
+        {
+          "id": "run_mode",
+          "value": "manual",
+          "type": "select",
+          "structure": {}
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "06EFF257-E65D-4277-AF78-97B7A31E1D6F",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputA0",
+      "displayName": "Output - A header",
+      "comment": "Section header only.",
+      "childId": "B207F0C5-793A-46B4-B542-63CB4B9A50C1",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "## A. Object variable: extract a specific value",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 120
+    },
+    {
+      "id": "B207F0C5-793A-46B4-B542-63CB4B9A50C1",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vCustomer",
+      "displayName": "Variable - vCustomer",
+      "comment": "Build an object with 'Set key/values of'. The nested 'address' is itself built with the object: formula.",
+      "childId": "66779593-5958-43F8-BABB-5CE563C1848F",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 240,
+      "variableGuid": "690A4AF0-2E2C-4A36-BF4D-8A03A08792D3",
+      "operations": [
+        {
+          "key": "110128C7-0A85-495D-9E56-09ECF759AFE9",
+          "id": "set_key_value",
+          "name": "Set key/values of { variable }",
+          "value": [
+            {
+              "key": "id",
+              "value": "C-1042"
+            },
+            {
+              "key": "name",
+              "value": "Acme Retail"
+            },
+            {
+              "key": "tier",
+              "value": "Gold"
+            },
+            {
+              "key": "address",
+              "value": "{object: '{\"city\":\"Lisbon\",\"country\":\"PT\",\"postalCode\":\"1000-001\"}'}"
+            },
+            {
+              "key": "contacts",
+              "value": "{list: 'ana@acme.example, rui@acme.example'}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "66779593-5958-43F8-BABB-5CE563C1848F",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputA1",
+      "displayName": "Output - A1 whole object",
+      "comment": "json: renders an object as text; referencing {$.vCustomer} alone inside text would print [object].",
+      "childId": "24EF80BD-D457-4D60-9982-E2CFEDDAFD93",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Whole object as JSON: {json: {$.vCustomer}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 360
+    },
+    {
+      "id": "24EF80BD-D457-4D60-9982-E2CFEDDAFD93",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputA2",
+      "displayName": "Output - A2 top-level key",
+      "comment": "",
+      "childId": "DA39641E-C0BF-42AA-B7F6-1EF77AD7E0BD",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Top-level key `name` \u2192 {$.vCustomer.name} | `tier` \u2192 {$.vCustomer.tier}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 480
+    },
+    {
+      "id": "DA39641E-C0BF-42AA-B7F6-1EF77AD7E0BD",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputA3",
+      "displayName": "Output - A3 nested key",
+      "comment": "",
+      "childId": "B37E6FB5-374D-4CE1-AA35-0CFA649C6F3D",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Nested key `address.city` \u2192 {$.vCustomer.address.city} ({$.vCustomer.address.country})",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 600
+    },
+    {
+      "id": "B37E6FB5-374D-4CE1-AA35-0CFA649C6F3D",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputA4",
+      "displayName": "Output - A4 keys and list inside object",
+      "comment": "",
+      "childId": "CCF4C420-8795-49BA-A788-50BC24B8A77D",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Keys of the object: {getkeys: {$.vCustomer}} \u00b7 2nd contact \u2192 {$.vCustomer.contacts[1]}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 720
+    },
+    {
+      "id": "CCF4C420-8795-49BA-A788-50BC24B8A77D",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputB0",
+      "displayName": "Output - B header",
+      "comment": "",
+      "childId": "D9FF32F5-849B-4856-B3F3-3FF86D62CF19",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "## B. List variable: extract the 3rd value",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 840
+    },
+    {
+      "id": "D9FF32F5-849B-4856-B3F3-3FF86D62CF19",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vRegions",
+      "displayName": "Variable - vRegions",
+      "comment": "Four 'Add item to' operations in one Variable block. Indexes are 0-based.",
+      "childId": "09BB9318-C64D-4C48-8EB2-F8CF325A455A",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 960,
+      "variableGuid": "EB64D415-4D59-4FDD-B9CE-D7C90B1A26F7",
+      "operations": [
+        {
+          "key": "02B736E3-0BF1-4BFC-B3FD-D55C96B66FF9",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "Nordics"
+        },
+        {
+          "key": "5AC6C58F-6B23-48FF-9DFF-A648E2CF8020",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "Iberia"
+        },
+        {
+          "key": "D5A39818-7976-41CA-8ADF-6F9BE4CE1941",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "DACH"
+        },
+        {
+          "key": "EB503F3C-4963-4A7F-8C82-6BE4DFE38980",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "Benelux"
+        }
+      ]
+    },
+    {
+      "id": "09BB9318-C64D-4C48-8EB2-F8CF325A455A",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputB1",
+      "displayName": "Output - B1 third item",
+      "comment": "",
+      "childId": "7C9A7AA2-182F-47B6-80A3-5AF82E4298C7",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "List = {json: {$.vRegions}} \u00b7 count = {count: {$.vRegions}} \u00b7 **3rd value = {$.vRegions[2]}** (index 2, because indexes start at 0) \u00b7 1st = {$.vRegions[0]}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1080
+    },
+    {
+      "id": "7C9A7AA2-182F-47B6-80A3-5AF82E4298C7",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vOrders",
+      "displayName": "Variable - vOrders",
+      "comment": "A list of objects (rows). Each item is built with the object: formula.",
+      "childId": "DBB83DC6-7A0E-4A15-A21E-1EC9211D3076",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1200,
+      "variableGuid": "283219FC-3010-4A59-85C5-7A81E5522699",
+      "operations": [
+        {
+          "key": "3290D07B-9920-4C99-8F33-3FB8C2DFCC01",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"orderId\":5001,\"customer\":\"Acme Retail\",\"region\":\"Iberia\",\"amount\":1200.5,\"status\":\"Shipped\"}'}"
+        },
+        {
+          "key": "13399C5D-79DE-41AE-BA6B-A767464086E0",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"orderId\":5002,\"customer\":\"Globex\",\"region\":\"DACH\",\"amount\":860,\"status\":\"Open\"}'}"
+        },
+        {
+          "key": "0C7CB6DF-48C6-43AA-88B0-06797BB804CC",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"orderId\":5003,\"customer\":\"Initech\",\"region\":\"Nordics\",\"amount\":15400,\"status\":\"Shipped\"}'}"
+        },
+        {
+          "key": "683FCDD9-9B8D-44D9-99B8-BDCFAA09ADBF",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"orderId\":5004,\"customer\":\"Umbrella\",\"region\":\"Iberia\",\"amount\":310,\"status\":\"Cancelled\"}'}"
+        }
+      ]
+    },
+    {
+      "id": "DBB83DC6-7A0E-4A15-A21E-1EC9211D3076",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputB2",
+      "displayName": "Output - B2 third row and its column",
+      "comment": "",
+      "childId": "E632A4F3-E2C1-4C59-A468-FCF337A8F285",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "3rd row (whole object) = {json: {$.vOrders[2]}} \u00b7 3rd row's `customer` = {$.vOrders[2].customer} \u00b7 3rd row's `amount` = {$.vOrders[2].amount}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1320
+    },
+    {
+      "id": "E632A4F3-E2C1-4C59-A468-FCF337A8F285",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputB3",
+      "displayName": "Output - B3 wildcard column",
+      "comment": "",
+      "childId": "91787345-0FEB-42C4-848A-88ADB2434BD3",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "All customers (wildcard [*]) = {json: {$.vOrders[*].customer}} \u00b7 joined: {implode: {$.vOrders[*].customer}, ', '} \u00b7 max amount = {max: {$.vOrders[*].amount}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1440
+    },
+    {
+      "id": "91787345-0FEB-42C4-848A-88ADB2434BD3",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC0",
+      "displayName": "Output - C header",
+      "comment": "",
+      "childId": "10E35FE7-ADF6-4DFA-8BD2-5BD04CE7C629",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "## C. Find the full row where a column has a value",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1560
+    },
+    {
+      "id": "10E35FE7-ADF6-4DFA-8BD2-5BD04CE7C629",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vEmployees",
+      "displayName": "Variable - vEmployees",
+      "comment": "Sample table as a list of objects. In real life this comes from Get Straight Table Data, List Users, a CSV, etc.",
+      "childId": "74439186-A1C2-44A8-9EA3-09F42978DB72",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1680,
+      "variableGuid": "F5A0F584-7C40-4CE2-ABBA-4DB71BCC32A6",
+      "operations": [
+        {
+          "key": "9FF0E626-2D6E-423E-BCBE-03302ECB602E",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"ana@example.com\",\"name\":\"Ana Silva\",\"department\":\"Finance\",\"role\":\"Analyst\",\"country\":\"PT\"}'}"
+        },
+        {
+          "key": "C937E9F4-322E-4F57-B9F5-92650A0E0762",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"bob@example.com\",\"name\":\"Bob Lee\",\"department\":\"Sales\",\"role\":\"Manager\",\"country\":\"US\"}'}"
+        },
+        {
+          "key": "98E914B0-BBA3-4793-8A11-408814BDB446",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"chen@example.com\",\"name\":\"Chen Wu\",\"department\":\"Finance\",\"role\":\"Controller\",\"country\":\"SG\"}'}"
+        },
+        {
+          "key": "6D6D193E-360D-404B-8478-220119E4DD19",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"dora@example.com\",\"name\":\"Dora Kis\",\"department\":\"IT\",\"role\":\"Admin\",\"country\":\"HU\"}'}"
+        }
+      ]
+    },
+    {
+      "id": "74439186-A1C2-44A8-9EA3-09F42978DB72",
+      "type": "LookupItemBlock",
+      "disabled": false,
+      "name": "lookupItemInList",
+      "displayName": "Lookup Item In List - by email",
+      "comment": "Condition is on the KEY name (no braces) compared to a value. Returns the first matching object (the full row).",
+      "childId": "845ECED2-3F15-4557-BDE2-441AE9EBFE3C",
+      "inputs": [
+        {
+          "id": "list",
+          "value": "{$.vEmployees}",
+          "type": "string",
+          "structure": []
+        },
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "email",
+                "input2": "chen@example.com",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1800
+    },
+    {
+      "id": "845ECED2-3F15-4557-BDE2-441AE9EBFE3C",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC1",
+      "displayName": "Output - C1 lookup result",
+      "comment": "",
+      "childId": "542D560B-84B6-402D-A2E1-7D484E9D56DD",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Lookup `email = chen@example.com` \u2192 full row: {json: {$.lookupItemInList}} \u00b7 then pick a column: department = {$.lookupItemInList.department}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 1920
+    },
+    {
+      "id": "542D560B-84B6-402D-A2E1-7D484E9D56DD",
+      "type": "FilterListBlock",
+      "disabled": false,
+      "name": "filterList",
+      "displayName": "Filter List - department = Finance",
+      "comment": "Filter keeps EVERY matching row (a list), Lookup returns only the first.",
+      "childId": "68B15E2B-B915-4438-A144-148B4E3EA0B0",
+      "inputs": [
+        {
+          "id": "list",
+          "value": "{$.vEmployees}",
+          "type": "string",
+          "structure": []
+        },
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "department",
+                "input2": "Finance",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 2040
+    },
+    {
+      "id": "68B15E2B-B915-4438-A144-148B4E3EA0B0",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC2",
+      "displayName": "Output - C2 filter result",
+      "comment": "",
+      "childId": "03DFDD52-5F25-455A-BF10-BC28E568AB3C",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Filter `department = Finance` \u2192 {count: {$.filterList}} rows: {json: {$.filterList[*].name}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 2160
+    },
+    {
+      "id": "03DFDD52-5F25-455A-BF10-BC28E568AB3C",
+      "type": "LookupItemBlock",
+      "disabled": false,
+      "name": "lookupItemInList2",
+      "displayName": "Lookup Item In List - no match",
+      "comment": "A lookup that finds nothing returns empty; test it with a Condition before using fields of the result.",
+      "childId": "8A1B2E21-A305-42A9-8E53-B2B8C4AB93A3",
+      "inputs": [
+        {
+          "id": "list",
+          "value": "{$.vEmployees}",
+          "type": "string",
+          "structure": []
+        },
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "email",
+                "input2": "nobody@example.com",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 2280
+    },
+    {
+      "id": "8A1B2E21-A305-42A9-8E53-B2B8C4AB93A3",
+      "type": "IfElseBlock",
+      "disabled": false,
+      "name": "condition",
+      "displayName": "Condition - was a row found?",
+      "comment": "Always guard a lookup result.",
+      "childId": "668A2F60-4821-44A8-BA36-4C28114AF966",
+      "inputs": [
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "{$.lookupItemInList2}",
+                "input2": null,
+                "operator": "notEmpty"
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "both",
+          "isCollapsed": false
+        },
+        {
+          "name": "yes",
+          "isCollapsed": false
+        },
+        {
+          "name": "no",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 2400,
+      "childTrueId": "9BD224CB-44EB-4E4D-9AB9-8576FC0B298B",
+      "childFalseId": "F1165A8E-C989-48D0-99AE-97E9A4D9C0AB"
+    },
+    {
+      "id": "9BD224CB-44EB-4E4D-9AB9-8576FC0B298B",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC3",
+      "displayName": "Output - C3 found",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Found: {$.lookupItemInList2.name}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": -300,
+      "y": 2520
+    },
+    {
+      "id": "F1165A8E-C989-48D0-99AE-97E9A4D9C0AB",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC4",
+      "displayName": "Output - C4 not found",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Lookup `email = nobody@example.com` \u2192 no row found (result is empty), so we branch instead of failing.",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 2640
+    },
+    {
+      "id": "668A2F60-4821-44A8-BA36-4C28114AF966",
+      "type": "ForEachBlock",
+      "disabled": false,
+      "name": "loop",
+      "displayName": "Loop - manual scan of vEmployees",
+      "comment": "The 'manual' alternative: loop every row and test the column with a Condition. Use when you need the index or several actions per match.",
+      "childId": "1F66365C-D335-4087-8389-2F977F552033",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "{$.vEmployees}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 2760,
+      "loopBlockId": "C407E5B6-9D1F-4366-8E49-4B1A1F3A9B7C"
+    },
+    {
+      "id": "C407E5B6-9D1F-4366-8E49-4B1A1F3A9B7C",
+      "type": "IfElseBlock",
+      "disabled": false,
+      "name": "condition2",
+      "displayName": "Condition - role = Manager",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "{$.loop.item.role}",
+                "input2": "Manager",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "both",
+          "isCollapsed": false
+        },
+        {
+          "name": "yes",
+          "isCollapsed": false
+        },
+        {
+          "name": "no",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 2880,
+      "childTrueId": "8C4E2553-A157-4FE0-AC99-1A54D4967B11",
+      "childFalseId": null
+    },
+    {
+      "id": "8C4E2553-A157-4FE0-AC99-1A54D4967B11",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputC5",
+      "displayName": "Output - C5 loop hit",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Loop found `role = Manager` at index {$.loop.index}: {$.loop.item.name} ({$.loop.item.email})",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 3000
+    },
+    {
+      "id": "1F66365C-D335-4087-8389-2F977F552033",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD0",
+      "displayName": "Output - D header",
+      "comment": "",
+      "childId": "243DF5A3-EC6E-4870-91CD-135BC12AD75D",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "## D. Compare two lists of objects: same, different, only in one",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 3120
+    },
+    {
+      "id": "243DF5A3-EC6E-4870-91CD-135BC12AD75D",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vSourceUsers",
+      "displayName": "Variable - vSourceUsers",
+      "comment": "List 1, e.g. users as they should be (HR extract, straight table).",
+      "childId": "77B049B9-3060-4A4E-91FD-932BDF08D002",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 3240,
+      "variableGuid": "E799090E-CFC4-486B-BB8E-74637601D965",
+      "operations": [
+        {
+          "key": "76DCBFCA-6007-4089-9EB9-8DD3DBC3114F",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"ana@example.com\",\"name\":\"Ana Silva\",\"role\":\"Analyst\"}'}"
+        },
+        {
+          "key": "2C416BA3-2F5F-43E6-B1ED-993F83024DE0",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"bob@example.com\",\"name\":\"Bob Lee\",\"role\":\"Manager\"}'}"
+        },
+        {
+          "key": "3EF3F2B3-19FD-40D8-9E4B-4B221EAD9DDD",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"chen@example.com\",\"name\":\"Chen Wu\",\"role\":\"Controller\"}'}"
+        },
+        {
+          "key": "AADFA9E7-2B6F-4093-A033-E2A3F36AD498",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"dora@example.com\",\"name\":\"Dora Kis\",\"role\":\"Admin\"}'}"
+        }
+      ]
+    },
+    {
+      "id": "77B049B9-3060-4A4E-91FD-932BDF08D002",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vTargetUsers",
+      "displayName": "Variable - vTargetUsers",
+      "comment": "List 2, e.g. users as they are today (List Users). bob differs, chen is missing, eve is extra.",
+      "childId": "0ACFCB6B-38EC-46D3-952F-6F0AC4E06350",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 3360,
+      "variableGuid": "279C37F3-3045-401A-9AAD-DAFCE92CC19C",
+      "operations": [
+        {
+          "key": "D4E6DC00-BBD6-4E51-B48D-DFF0AE362F79",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"ana@example.com\",\"name\":\"Ana Silva\",\"role\":\"Analyst\"}'}"
+        },
+        {
+          "key": "749DDF1A-9955-4608-A093-95EF2F0C7D56",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"bob@example.com\",\"name\":\"Bob Lee\",\"role\":\"Developer\"}'}"
+        },
+        {
+          "key": "22630588-7212-41BB-8985-9A9813DB0379",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"dora@example.com\",\"name\":\"Dora Kis\",\"role\":\"Admin\"}'}"
+        },
+        {
+          "key": "9610575F-3F25-4A14-AB1B-9237987277E0",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"eve@example.com\",\"name\":\"Eve Moss\",\"role\":\"Analyst\"}'}"
+        }
+      ]
+    },
+    {
+      "id": "0ACFCB6B-38EC-46D3-952F-6F0AC4E06350",
+      "type": "ForEachBlock",
+      "disabled": false,
+      "name": "loop2",
+      "displayName": "Loop - over source users",
+      "comment": "Pass 1: for every source row, look up the same key in the target list.",
+      "childId": "2623B73E-B717-41EA-B801-999C19FC629A",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "{$.vSourceUsers}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 3480,
+      "loopBlockId": "BC593CA6-1829-4FC1-9340-0C1A69158BC5"
+    },
+    {
+      "id": "BC593CA6-1829-4FC1-9340-0C1A69158BC5",
+      "type": "LookupItemBlock",
+      "disabled": false,
+      "name": "lookupItemInList3",
+      "displayName": "Lookup Item In List - same email in target",
+      "comment": "The key field (email) decides whether two rows are 'the same row'.",
+      "childId": "227F64D9-7AD4-4E86-A2CC-95A26D17B0B7",
+      "inputs": [
+        {
+          "id": "list",
+          "value": "{$.vTargetUsers}",
+          "type": "string",
+          "structure": []
+        },
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "email",
+                "input2": "{$.loop2.item.email}",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 3600
+    },
+    {
+      "id": "227F64D9-7AD4-4E86-A2CC-95A26D17B0B7",
+      "type": "IfElseBlock",
+      "disabled": false,
+      "name": "condition3",
+      "displayName": "Condition - exists in target?",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "{$.lookupItemInList3}",
+                "input2": null,
+                "operator": "notEmpty"
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "both",
+          "isCollapsed": false
+        },
+        {
+          "name": "yes",
+          "isCollapsed": false
+        },
+        {
+          "name": "no",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 3720,
+      "childTrueId": "83EEB2A1-7DFB-40BD-B915-965F4247465C",
+      "childFalseId": "D67A7760-2997-496C-BB87-6F41431C010E"
+    },
+    {
+      "id": "83EEB2A1-7DFB-40BD-B915-965F4247465C",
+      "type": "IfElseBlock",
+      "disabled": false,
+      "name": "condition4",
+      "displayName": "Condition - role identical?",
+      "comment": "Compare the columns that matter. Add more conditions (AND) for more columns.",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "{$.loop2.item.role}",
+                "input2": "{$.lookupItemInList3.role}",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "both",
+          "isCollapsed": false
+        },
+        {
+          "name": "yes",
+          "isCollapsed": false
+        },
+        {
+          "name": "no",
+          "isCollapsed": false
+        }
+      ],
+      "x": 100,
+      "y": 3840,
+      "childTrueId": "6E44DCBA-F0BA-4E63-AB23-1ECA5DE9CF8A",
+      "childFalseId": "65C38574-648D-44AC-B0B2-D053C729F2BA"
+    },
+    {
+      "id": "6E44DCBA-F0BA-4E63-AB23-1ECA5DE9CF8A",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vSame",
+      "displayName": "Variable - vSame",
+      "comment": "Key exists and all compared columns match.",
+      "childId": null,
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": -100,
+      "y": 3960,
+      "variableGuid": "DB9AE6AD-7E9E-4B39-9BD4-18A8E45154C5",
+      "operations": [
+        {
+          "key": "2C1E4284-C2A9-4BF4-8094-FDAA809E4F9E",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{$.loop2.item.email}"
+        }
+      ]
+    },
+    {
+      "id": "65C38574-648D-44AC-B0B2-D053C729F2BA",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vDifferent",
+      "displayName": "Variable - vDifferent",
+      "comment": "Key exists but a column differs: keep both values so the difference can be shown.",
+      "childId": null,
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 4080,
+      "variableGuid": "E182A7B9-E569-485E-9248-1D0A5F850ACA",
+      "operations": [
+        {
+          "key": "2250B79D-65F1-41AA-9F35-01FBA598D47C",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{object: '{\"email\":\"{$.loop2.item.email}\",\"sourceRole\":\"{$.loop2.item.role}\",\"targetRole\":\"{$.lookupItemInList3.role}\"}'}"
+        }
+      ]
+    },
+    {
+      "id": "D67A7760-2997-496C-BB87-6F41431C010E",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vOnlyInSource",
+      "displayName": "Variable - vOnlyInSource",
+      "comment": "Key not found in target.",
+      "childId": null,
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 500,
+      "y": 4200,
+      "variableGuid": "91911D8D-A79E-428C-AD3C-373A4EDD7813",
+      "operations": [
+        {
+          "key": "83F0955D-3F46-4BD2-9366-FAD8A0D6474E",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{$.loop2.item.email}"
+        }
+      ]
+    },
+    {
+      "id": "2623B73E-B717-41EA-B801-999C19FC629A",
+      "type": "ForEachBlock",
+      "disabled": false,
+      "name": "loop3",
+      "displayName": "Loop - over target users",
+      "comment": "Pass 2 (reverse): anything in target whose key is missing from source.",
+      "childId": "9B98EFAE-17A7-488D-924F-4AD4EA2BE582",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "{$.vTargetUsers}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 4320,
+      "loopBlockId": "1D62394F-611F-4CBC-9B20-19710A13C57F"
+    },
+    {
+      "id": "1D62394F-611F-4CBC-9B20-19710A13C57F",
+      "type": "LookupItemBlock",
+      "disabled": false,
+      "name": "lookupItemInList4",
+      "displayName": "Lookup Item In List - same email in source",
+      "comment": "",
+      "childId": "E3A9F3C6-C3AB-461D-AD24-C33D238ABE48",
+      "inputs": [
+        {
+          "id": "list",
+          "value": "{$.vSourceUsers}",
+          "type": "string",
+          "structure": []
+        },
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "email",
+                "input2": "{$.loop3.item.email}",
+                "operator": "="
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 4440
+    },
+    {
+      "id": "E3A9F3C6-C3AB-461D-AD24-C33D238ABE48",
+      "type": "IfElseBlock",
+      "disabled": false,
+      "name": "condition5",
+      "displayName": "Condition - missing from source?",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "conditions",
+          "value": {
+            "mode": "all",
+            "conditions": [
+              {
+                "input1": "{$.lookupItemInList4}",
+                "input2": null,
+                "operator": "empty"
+              }
+            ]
+          },
+          "type": "custom",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "both",
+          "isCollapsed": false
+        },
+        {
+          "name": "yes",
+          "isCollapsed": false
+        },
+        {
+          "name": "no",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 4560,
+      "childTrueId": "1E64F3A6-AF11-4B48-B17D-912262B390F5",
+      "childFalseId": null
+    },
+    {
+      "id": "1E64F3A6-AF11-4B48-B17D-912262B390F5",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vOnlyInTarget",
+      "displayName": "Variable - vOnlyInTarget",
+      "comment": "",
+      "childId": null,
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 4680,
+      "variableGuid": "C897DC09-7AF1-4163-82C8-ABC4454C0368",
+      "operations": [
+        {
+          "key": "51F2FB85-DBC0-460D-BBB5-403DB8CCC89F",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{$.loop3.item.email}"
+        }
+      ]
+    },
+    {
+      "id": "9B98EFAE-17A7-488D-924F-4AD4EA2BE582",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD1",
+      "displayName": "Output - D1 same",
+      "comment": "",
+      "childId": "F2021781-4DD0-4294-A49B-232858632753",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "**Same** ({count: {$.vSame}}): {json: {$.vSame}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 4800
+    },
+    {
+      "id": "F2021781-4DD0-4294-A49B-232858632753",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD2",
+      "displayName": "Output - D2 different",
+      "comment": "",
+      "childId": "6F617D64-CFBA-4F88-9BAA-E8C670EAB572",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "**Different** ({count: {$.vDifferent}}): {json: {$.vDifferent}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 4920
+    },
+    {
+      "id": "6F617D64-CFBA-4F88-9BAA-E8C670EAB572",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD3",
+      "displayName": "Output - D3 only in one",
+      "comment": "",
+      "childId": "51711CFB-1C33-466B-9677-D1D4B5136CE4",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "**Only in source** ({count: {$.vOnlyInSource}}): {json: {$.vOnlyInSource}} \u00b7 **Only in target** ({count: {$.vOnlyInTarget}}): {json: {$.vOnlyInTarget}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5040
+    },
+    {
+      "id": "51711CFB-1C33-466B-9677-D1D4B5136CE4",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD4",
+      "displayName": "Output - D4 table header",
+      "comment": "Markdown table: header in one Output block, one Output block per row inside the loop (same pattern Qlik's field-usage template uses).",
+      "childId": "DB811C9F-7030-434E-B88F-5BEB9AE8EC93",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "| Email | Source role | Target role |\n| --- | --- | --- |",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5160
+    },
+    {
+      "id": "DB811C9F-7030-434E-B88F-5BEB9AE8EC93",
+      "type": "ForEachBlock",
+      "disabled": false,
+      "name": "loop4",
+      "displayName": "Loop - over differences",
+      "comment": "",
+      "childId": "1BF64CD5-EDA9-427F-B9E6-F1F4EC0D825D",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "{$.vDifferent}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5280,
+      "loopBlockId": "35414C6D-CFDB-484E-BE60-6E9786CCF686"
+    },
+    {
+      "id": "35414C6D-CFDB-484E-BE60-6E9786CCF686",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputD5",
+      "displayName": "Output - D5 table row",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "input",
+          "value": "| {$.loop4.item.email} | {$.loop4.item.sourceRole} | {$.loop4.item.targetRole} |",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 300,
+      "y": 5400
+    },
+    {
+      "id": "1BF64CD5-EDA9-427F-B9E6-F1F4EC0D825D",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputE0",
+      "displayName": "Output - E header",
+      "comment": "",
+      "childId": "D0714C75-4439-4DCC-B0C6-234A55979F83",
+      "inputs": [
+        {
+          "id": "input",
+          "value": "## E. Bonus: a Table variable (list of lists)",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5520
+    },
+    {
+      "id": "D0714C75-4439-4DCC-B0C6-234A55979F83",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vRow",
+      "displayName": "Variable - vRow",
+      "comment": "Build one row as a List variable first (Empty, then Add item per column)...",
+      "childId": "4F6DE1EE-4E93-4058-89A3-3B2E7FC9BA60",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5640,
+      "variableGuid": "C3F5905A-E278-480E-8BA9-8E09B5B84B19",
+      "operations": [
+        {
+          "key": "C6544313-BE06-4915-A2B8-7EB71A70685D",
+          "id": "empty",
+          "name": "Empty { variable }"
+        },
+        {
+          "key": "134E7FAF-ABB6-432B-ADAA-7CD384F97B01",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "Same"
+        },
+        {
+          "key": "1FBC3B78-D262-4A97-A037-13A7BED9F5D6",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{count: {$.vSame}}"
+        }
+      ]
+    },
+    {
+      "id": "4F6DE1EE-4E93-4058-89A3-3B2E7FC9BA60",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vSummary",
+      "displayName": "Variable - vSummary",
+      "comment": "...then 'Add row to' the Table variable. Repeat per row. This is the pattern Qlik's own templates use.",
+      "childId": "0D6CE5FD-D4F7-48DA-A0AA-90D1055F4DD8",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5760,
+      "variableGuid": "08B0B852-D13F-478F-ADC3-B79B214B90C3",
+      "operations": [
+        {
+          "key": "119514AD-D838-4512-B21D-6ED524983519",
+          "id": "add_row",
+          "name": "Add row to { variable }",
+          "value": "{$.vRow}"
+        }
+      ]
+    },
+    {
+      "id": "0D6CE5FD-D4F7-48DA-A0AA-90D1055F4DD8",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vRow",
+      "displayName": "Variable - vRow",
+      "comment": "",
+      "childId": "AB8C0944-56D1-49C5-9136-C5455CAC35C6",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 5880,
+      "variableGuid": "C3F5905A-E278-480E-8BA9-8E09B5B84B19",
+      "operations": [
+        {
+          "key": "BF9ECF70-E7FC-4563-995C-8D4D0653B23F",
+          "id": "empty",
+          "name": "Empty { variable }"
+        },
+        {
+          "key": "6B054923-2317-4132-AAF1-828CF2FA4DE9",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "Different"
+        },
+        {
+          "key": "F74A0E32-8AD6-4F43-9F45-55126BBB6BF2",
+          "id": "add_item",
+          "name": "Add item to { variable }",
+          "value": "{count: {$.vDifferent}}"
+        }
+      ]
+    },
+    {
+      "id": "AB8C0944-56D1-49C5-9136-C5455CAC35C6",
+      "type": "VariableBlock",
+      "disabled": false,
+      "name": "vSummary",
+      "displayName": "Variable - vSummary",
+      "comment": "",
+      "childId": "A378F1E8-F884-41EB-B2B2-1D4BB16C2312",
+      "inputs": [],
+      "settings": [],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 6000,
+      "variableGuid": "08B0B852-D13F-478F-ADC3-B79B214B90C3",
+      "operations": [
+        {
+          "key": "D65F055B-87DC-4661-9568-2A6BD060D71D",
+          "id": "add_row",
+          "name": "Add row to { variable }",
+          "value": "{$.vRow}"
+        }
+      ]
+    },
+    {
+      "id": "A378F1E8-F884-41EB-B2B2-1D4BB16C2312",
+      "type": "ShowBlock",
+      "disabled": false,
+      "name": "outputE1",
+      "displayName": "Output - E1 table",
+      "comment": "",
+      "childId": null,
+      "inputs": [
+        {
+          "id": "input",
+          "value": "Table = {json: {$.vSummary}} \u00b7 2nd row \u2192 {json: {$.vSummary[1]}}",
+          "type": "string",
+          "structure": []
+        }
+      ],
+      "settings": [
+        {
+          "id": "display_mode",
+          "value": "add",
+          "type": "select",
+          "structure": []
+        }
+      ],
+      "collapsed": [
+        {
+          "name": "loop",
+          "isCollapsed": false
+        }
+      ],
+      "x": 0,
+      "y": 6120
+    }
+  ],
+  "variables": [
+    {
+      "guid": "690A4AF0-2E2C-4A36-BF4D-8A03A08792D3",
+      "name": "vCustomer",
+      "type": "object"
+    },
+    {
+      "guid": "EB64D415-4D59-4FDD-B9CE-D7C90B1A26F7",
+      "name": "vRegions",
+      "type": "list"
+    },
+    {
+      "guid": "283219FC-3010-4A59-85C5-7A81E5522699",
+      "name": "vOrders",
+      "type": "list"
+    },
+    {
+      "guid": "F5A0F584-7C40-4CE2-ABBA-4DB71BCC32A6",
+      "name": "vEmployees",
+      "type": "list"
+    },
+    {
+      "guid": "E799090E-CFC4-486B-BB8E-74637601D965",
+      "name": "vSourceUsers",
+      "type": "list"
+    },
+    {
+      "guid": "279C37F3-3045-401A-9AAD-DAFCE92CC19C",
+      "name": "vTargetUsers",
+      "type": "list"
+    },
+    {
+      "guid": "DB9AE6AD-7E9E-4B39-9BD4-18A8E45154C5",
+      "name": "vSame",
+      "type": "list"
+    },
+    {
+      "guid": "E182A7B9-E569-485E-9248-1D0A5F850ACA",
+      "name": "vDifferent",
+      "type": "list"
+    },
+    {
+      "guid": "91911D8D-A79E-428C-AD3C-373A4EDD7813",
+      "name": "vOnlyInSource",
+      "type": "list"
+    },
+    {
+      "guid": "C897DC09-7AF1-4163-82C8-ABC4454C0368",
+      "name": "vOnlyInTarget",
+      "type": "list"
+    },
+    {
+      "guid": "08B0B852-D13F-478F-ADC3-B79B214B90C3",
+      "name": "vSummary",
+      "type": "table"
+    },
+    {
+      "guid": "C3F5905A-E278-480E-8BA9-8E09B5B84B19",
+      "name": "vRow",
+      "type": "list"
+    }
+  ]
+}
